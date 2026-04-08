@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b7lqao7iflaqk"
+path="res://.godot/imported/IMG_0034 (online-audio-converter.com).mp3-405ef32e432701aee1ee9ef8e8d9ed61.mp3str"
+
+[deps]
+
+source_file="res://IMG_0034 (online-audio-converter.com).mp3"
+dest_files=["res://.godot/imported/IMG_0034 (online-audio-converter.com).mp3-405ef32e432701aee1ee9ef8e8d9ed61.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

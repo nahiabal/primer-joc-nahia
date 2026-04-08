@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://d2vad05eqihij"]
+
+[ext_resource type="Script" uid="uid://ba1ksqbfwyy4i" path="res://joc.gd" id="1_bn2ci"]
+[ext_resource type="PackedScene" uid="uid://c3klpf0nvfs5c" path="res://cactus.tscn" id="1_vcvuf"]
+[ext_resource type="Texture2D" uid="uid://o8o28pivuiia" path="res://deswetr.webp" id="2_ncd8m"]
+[ext_resource type="PackedScene" uid="uid://bnkyso7mqjoe" path="res://character_body_2d.tscn" id="4_bn2ci"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0o1sf"]
+size = Vector2(157, 713)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bn2ci"]
+size = Vector2(1148.8125, 143.25)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bn2ci"]
+line_spacing = 6.0
+stacked_outline_count = 1
+stacked_outline_0/size = 31
+stacked_outline_0/color = Color(1, 0, 0.5137255, 1)
+
+[node name="Joc" type="Node2D" unique_id=1120796716]
+script = ExtResource("1_bn2ci")
+
+[node name="Deswetr2" type="Sprite2D" parent="." unique_id=1603537024]
+position = Vector2(576.00006, 352)
+scale = Vector2(2.3288538, 2.4803572)
+texture = ExtResource("2_ncd8m")
+
+[node name="Player" type="Node2D" parent="." unique_id=42730335]
+
+[node name="Node2D2" parent="Player" unique_id=858389683 instance=ExtResource("1_vcvuf")]
+position = Vector2(975, 550)
+scale = Vector2(1, 1)
+
+[node name="Node2D4" parent="Player" unique_id=386617650 instance=ExtResource("1_vcvuf")]
+position = Vector2(1668, 550)
+scale = Vector2(1, 1)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=329588856]
+
+[node name="RespawnTrigger" type="CollisionShape2D" parent="Area2D" unique_id=1504202801]
+position = Vector2(-90, 356)
+shape = SubResource("RectangleShape2D_0o1sf")
+
+[node name="CharacterBody2D" parent="." unique_id=80320078 instance=ExtResource("4_bn2ci")]
+position = Vector2(296, 557)
+scale = Vector2(0.5, 0.5)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=281906365]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1590183644]
+position = Vector2(577.59375, 718)
+shape = SubResource("RectangleShape2D_bn2ci")
+
+[node name="LabelGameOver" type="Label" parent="." unique_id=1813055825]
+visible = false
+show_behind_parent = true
+top_level = true
+offset_right = 101.0
+offset_bottom = 23.0
+text = "GAME OVER!!"
+label_settings = SubResource("LabelSettings_bn2ci")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOverUI" type="Control" parent="." unique_id=1625000614]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="GameOverUI" unique_id=664884536]
+visible = false
+custom_minimum_size = Vector2(576, 352)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "GAME OVER
+Pulsa 'enter' para reiniciar"
+
+[node name="TimerVictoria" type="Timer" parent="." unique_id=967843432]
+wait_time = 10.0
+one_shot = true
+autostart = true
+
+[node name="VictoriaUI" type="Control" parent="." unique_id=1179988672]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="VictoriaUI" unique_id=415946253]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "HAS GANADO!!"
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

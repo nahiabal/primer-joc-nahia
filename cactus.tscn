@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c3klpf0nvfs5c"]
+
+[ext_resource type="Script" uid="uid://n8vnn7bmxhw4" path="res://cactus.gd" id="2_i5m6x"]
+[ext_resource type="Texture2D" uid="uid://bfp4270qjsj3l" path="res://png cactus.png" id="2_v3bmc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d00rc"]
+size = Vector2(609.99994, 1159.9999)
+
+[node name="Cactus" type="Area2D" unique_id=2062953131]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("2_i5m6x")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=850826767]
+texture = ExtResource("2_v3bmc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=244382923]
+visible = false
+position = Vector2(-5.000002, 2.000001)
+scale = Vector2(0.2, 0.2)
+shape = SubResource("RectangleShape2D_d00rc")
+
+[node name="Timer" type="Timer" parent="." unique_id=1734099845]
+wait_time = 5.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

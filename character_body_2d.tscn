@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bnkyso7mqjoe"]
+
+[ext_resource type="Texture2D" uid="uid://drcga0t1fipv2" path="res://Captura de pantalla 2026-03-25 105050.png" id="1_f50pn"]
+[ext_resource type="Script" uid="uid://dn6krpak13myt" path="res://character_body_2d.gd" id="1_ij6vw"]
+[ext_resource type="AudioStream" uid="uid://b7lqao7iflaqk" path="res://IMG_0034 (online-audio-converter.com).mp3" id="3_ghijl"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ij6vw"]
+radius = 83.0
+height = 232.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=80320078]
+script = ExtResource("1_ij6vw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=221176861]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_f50pn")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1468467415]
+visible = false
+shape = SubResource("CapsuleShape2D_ij6vw")
+debug_color = Color(0.7882353, 0.1764706, 0.73333335, 0.41960785)
+
+[node name="SonidoMuerte" type="AudioStreamPlayer2D" parent="." unique_id=325002654]
+stream = ExtResource("3_ghijl")
+volume_db = 24.0
